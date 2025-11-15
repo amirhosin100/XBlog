@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>پروفایل شخصی</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tahoma', sans-serif;
+    }
+
+    body {
+      background-color: #e8f4fd;
+      padding: 30px;
+    }
+
+    .profile-container {
+      display: flex;
+      flex-direction: row;
+      background-color: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-right {
+      width: 30%;
+      background: linear-gradient(180deg, #1c4b84, #0b2c54);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .profile-right img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      margin-bottom: 20px;
+    }
+
+    .profile-right h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .profile-right .bio-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    .profile-left {
+      width: 70%;
+      padding: 30px;
+      background-color: #f4faff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-left h3 {
+      margin-bottom: 25px;
+      color: #1e3f66;
+      font-size: 22px;
+      border-bottom: 2px solid #b3d4fc;
+      padding-bottom: 8px;
+    }
+
+    /* فاصله بین بیو و مقالات */
+    .profile-left .spacer {
+      height: 20px;
+    }
+
+    .articles-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .article {
+      background-color: #ffffff;
+      flex: 1;
+      min-width: 250px;
+      max-width: 33%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .article:hover {
+      transform: translateY(-5px);
+    }
+
+    /* نسبت تصویر 16:9 */
+    .article .image-wrapper {
+      width: 100%;
+      position: relative;
+      padding-top: 56.25%; /* 16:9 نسبت */
+      margin-bottom: 10px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .article .image-wrapper img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .article h4 {
+      color: #1e3f66;
+      font-size: 17px;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    .article time {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .article p {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .profile-container {
+        flex-direction: column-reverse;
+      }
+
+      .profile-right,
+      .profile-left {
+        width: 100%;
+      }
+
+      .articles-row {
+        flex-direction: column;
+      }
+
+      .article {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <!-- بخش راست: اطلاعات کاربر -->
+    <div class="profile-right">
+      <img src="https://via.placeholder.com/140" alt="تصویر پروفایل" />
+      <h2>علی رضایی</h2>
+      <div class="bio-box">
+        نویسنده، پژوهشگر و علاقه‌مند به هوش مصنوعی، توسعه وب و تحلیل داده. با بیش از ۱۰ سال تجربه در حوزه فناوری و نگارش مقالات علمی.
+      </div>
+    </div>
+
+    <!-- بخش چپ: مقالات -->
+    <div class="profile-left">
+      <h3>مقالات منتشر شده</h3>
+
+      <div class="spacer"></div>
+
+      <div class="articles-row">
+        <div class="article">
+          <div class="image-wrapper">
+            <img src="https://via.placeholder.com/400x225" alt="تصویر مقاله 1" />
+          </div>
+          <h4>آینده‌ی هوش مصنوعی در ایران</h4>
+          <time>۱۰ مرداد ۱۴۰۴</time>
+          <p>روند رشد AI و فرصت‌های پیش‌روی کشور در این زمینه.</p>
+        </div>
+
+        <div class="article">
+          <div class="image-wrapper">
+            <img src="https://via.placeholder.com/400x225" alt="تصویر مقاله 2" />
+          </div>
+          <h4>جاوااسکریپت در توسعه وب مدرن</h4>
+          <time>۲۸ تیر ۱۴۰۴</time>
+          <p>ابزارهای نوین JavaScript در ساخت اپلیکیشن‌های واکنش‌گرا.</p>
+        </div>
+
+        <div class="article">
+          <div class="image-wrapper">
+            <img src="https://via.placeholder.com/400x225" alt="تصویر مقاله 3" />
+          </div>
+          <h4>تحلیل داده با پایتون</h4>
+          <time>۵ خرداد ۱۴۰۴</time>
+          <p>تحلیل داده‌ها با Python و الگوریتم‌های یادگیری ماشین.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

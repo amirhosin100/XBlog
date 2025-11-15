@@ -1,0 +1,52 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block title %}ساخت یک پست{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static "form/styles/post_style.css" %}">
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <h2>فرم ایجاد مقاله</h2>
+      {% if userlogin %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+      <label for="title">عنوان مقاله:</label>
+        {{ form.title.errors }}
+      <input type="text" id="title" name="title" placeholder="مثلاً: مزایای خواب کافی" required value="{% if form.title.value  %}{{ form.title.value }}{% endif %}">
+
+      <label for="description">توضیحات:
+          <a href="#" class="info">راهنمای استفاده از markdown</a>
+      </label>
+        {{ form.description.errors }}
+      <textarea id="description" name="description" rows="5" placeholder="توضیحاتی درباره مقاله..." required >{% if form.description.value  %}{{ form.description.value }}{% endif %}</textarea>
+        <label for="files">انتخاب تصاویر</label>
+        {{ form.non_field_errors }}
+        <input type="file" accept="image/*" name="images" id="files" multiple>
+
+      <label for="time">مدت زمان مطالعه (دقیقه):</label>
+        {{ form.reading_time.errors }}
+      <input type="number" id="time" name="reading_time" min="1" max="100" placeholder="مثلاً: ۵" required value="{% if form.reading_time.value %}{{ form.reading_time.value }}{% endif %}">
+
+      <button type="submit">ارسال مقاله</button>
+    </form>
+        {% if post.images.all %}
+            <p>تصاویر قبلی</p>
+            <div class="container_img">
+              {% for img in post.images.all %}
+              <div>
+                <a href="{% url "blog:delete_iamge" post.id img.id %}">X</a>
+                <img src="{{ img.image.url }}">
+              </div>
+                
+                  
+              {% endfor %}
+            </div>
+            
+        {% endif %}     
+    {% else %}
+          <p class="errorlist p_error">شما هنوز در وبسایت ثبت نام نکرده اید</p>
+    {% endif %}
+  </div>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}نظرات{% endblock %}
+{% block head %}
+    <script src="{% static "detail/scripts/script.js" %}"></script>
+    <link rel="stylesheet" href="{% static "detail/styles/style.css" %}">
+    <link rel="stylesheet" href="{% static "form/styles/style.css" %}">
+{% endblock %}
+{% block content %}
+{% if comment %}
+    <p>نظر شما ثبت شد</p>
+    <div class="divv">
+         <a class="back-button" href="{% url "blog:post_detail" post.id %} ">بازگشت</a>
+    </div>
+
+{% else %}
+<div>
+    <!-- START FORM -->
+    <form  method="post">
+      {% csrf_token %}
+      <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+      <label class="flex flex-col min-w-40 flex-1">
+          <p>{{ form.first_name.errors }}</p>
+        <input
+          placeholder="نام"
+          class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#d8f3ff] focus:border-none h-14 placeholder:text-[#6a7581] p-4 text-base font-normal leading-normal"
+          value="{% if form.first_name.value  %}{{ form.first_name.value }}{% endif %}"
+          name="first_name"
+        />
+      </label>
+      <label class="flex flex-col min-w-40 flex-1">
+          <p>{{ form.last_name.errors }}</p>
+        <input
+          placeholder="نام خانوادگی"
+          class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#d8f3ff] focus:border-none h-14 placeholder:text-[#6a7581] p-4 text-base font-normal leading-normal"
+          value="{% if form.last_name.value  %}{{ form.last_name.value }}{% endif %}"
+          name="last_name"
+        />
+      </label>
+    </div>
+    <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3 email_box">
+      <label class="flex flex-col min-w-40 flex-1">
+          <p>{{ form.email.errors }}</p>
+        <input
+          placeholder="ایمیل"
+          class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#d8f3ff] focus:border-none h-14 placeholder:text-[#6a7581] p-4 text-base font-normal leading-normal"
+          value="{% if form.email.value  %}{{ form.email.value }}{% endif %}"
+          style="direction: ltr; text-align: right;"
+          name="email"
+        />
+      </label>
+    </div>
+
+    <div class="flex items-center px-4 py-3 gap-3 @container">
+      <div
+        class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0"
+        style='background-image: url("../../static/detail/images/user.png");'
+      ></div>
+      <label class="flex flex-col min-w-40 h-24 flex-1" >
+        <div class="flex w-full flex-1 items-stretch rounded-xl h-full" >
+            <div class="w-full h-full container_message_errore">
+                {{ form.message.errors }}
+                <textarea
+            placeholder="نظر خود را بنویسید..."
+            class="form-input w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#d8f3ff] focus:border-none h-full placeholder:text-[#6a7581] px-4  border-r-0 pr-2 text-base font-normal leading-normal"
+            value="{% if form.message.value  %}{{ form.message.value }}{% endif %}"
+            style="overflow-y: auto;"
+            name="message"
+
+          ></textarea>
+            </div>
+
+          <div class="flex border-none bg-[#d8f3ff] items-center justify-center rounded-l-xl  !pl-2">
+            <div class="flex items-center gap-4 justify-end">
+              <button type="submit"
+                class="submit min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-4  text-sm font-medium leading-normal hidden @[480px]:block"
+              >
+                <span class="truncate">ارسال</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </label>
+    </div>
+    </form>
+    <!-- END FORM -->
+
+</div>
+{% endif %}
+{% endblock %}

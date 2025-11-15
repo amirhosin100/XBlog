@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <title>نظرات روی مقالات من</title>
+  <style>
+    body {
+      font-family: "Vazirmatn", sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 40px 20px;
+      direction: rtl;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0057b8;
+      margin-bottom: 50px;
+    }
+
+    .article-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: row;
+      gap: 0;
+    }
+
+    .article-image {
+      width: 250px;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .article-content {
+      padding: 20px 25px;
+      flex: 1;
+    }
+
+    .article-title {
+      font-size: 22px;
+      color: #004080;
+      margin-bottom: 15px;
+    }
+
+    .comment {
+      background-color: #f1f8ff;
+      border: 1px solid #cce4ff;
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .comment-author {
+      font-weight: bold;
+      color: #0066cc;
+      margin-bottom: 4px;
+    }
+
+    .comment-body {
+      line-height: 1.7;
+    }
+
+    .no-comments {
+      font-style: italic;
+      color: #999;
+    }
+
+    @media (max-width: 768px) {
+      .article-card {
+        flex-direction: column;
+      }
+
+      .article-image {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>نظرات کاربران روی مقالات من</h1>
+
+    <!-- کارت مقاله ۱ -->
+    <div class="article-card">
+      <img src="../../static/images/blog.png" alt="تصویر مقاله" class="article-image" />
+      <div class="article-content">
+        <div class="article-title">مقاله اول: راهنمای شروع برنامه‌نویسی</div>
+
+        <div class="comment">
+          <div class="comment-author">کاربر: علی</div>
+          <div class="comment-body">توضیحاتت واقعا برای تازه‌کارها مفیده. آفرین!</div>
+        </div>
+
+        <div class="comment">
+          <div class="comment-author">کاربر: نسترن</div>
+          <div class="comment-body">عالی بود، مخصوصاً بخش مربوط به ابزارها.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- کارت مقاله ۲ -->
+    <div class="article-card">
+      <img src="../../static/images/back.png" alt="تصویر مقاله" class="article-image" />
+      <div class="article-content">
+        <div class="article-title">مقاله دوم: معرفی فریمورک‌های وب</div>
+        <p class="no-comments">هنوز نظری برای این مقاله ثبت نشده است.</p>
+      </div>
+    </div>
+
+    <!-- کارت مقاله ۳ -->
+    <div class="article-card">

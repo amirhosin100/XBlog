@@ -1,0 +1,155 @@
+.profile-container {
+    display: flex;
+    flex-direction: row;
+    background-color: #f4faff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.profile-right {
+    width: 30%;
+    background: linear-gradient(45deg, #40C4FF, #0091EA);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 500px;
+    border-radius: 12px;
+}
+
+.profile-right img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    margin-bottom: 20px;
+}
+
+.profile-right h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.profile-right .bio-box {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: justify;
+}
+.profile-right span{
+    margin-bottom: 10px;
+    padding: 5px;
+    border: 1px solid var(--color1);
+    border-radius: 12px;
+}
+
+.profile-left {
+    width: 70%;
+    padding: 30px;
+    
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-left h3 {
+    margin-bottom: 25px;
+    color: #1e3f66;
+    font-size: 22px;
+    border-bottom: 2px solid #b3d4fc;
+    padding-bottom: 8px;
+}
+
+/* فاصله بین بیو و مقالات */
+.profile-left .spacer {
+    height: 20px;
+}
+
+.articles-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.article {
+    background-color: #ffffff;
+    flex: 1;
+    min-width: 250px;
+    max-width: 33%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.article:hover {
+    transform: translateY(-5px);
+}
+
+/* نسبت تصویر 16:9 */
+.article .image-wrapper {
+    width: 100%;
+    position: relative;
+    padding-top: 56.25%; /* 16:9 نسبت */
+    margin-bottom: 10px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.article .image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.article h4 {
+    color: #1e3f66;
+    font-size: 17px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.article time {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.article p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+    text-align: center;
+    height: 45px;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        flex-direction: column;
+    }
+
+    .profile-right,
+    .profile-left {
+        width: 100%;
+    }
+
+    .articles-row {
+        flex-direction: column;
+    }
+
+    .article {
+        max-width: 100%;
+    }
+}

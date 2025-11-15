@@ -1,0 +1,103 @@
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #1976D2;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  color: #333;
+  font-weight: bold;
+}
+
+.container input,
+
+.container textarea {
+  font-family: inherit;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.3s;
+}
+
+.container textarea {
+  max-width: 100%;
+  min-width: 100%;
+  min-height: 100px;
+  max-height: 400px;
+}
+
+.container input:focus,
+.container textarea:focus {
+  border-color: #1976D2;
+  outline: none;
+}
+
+.container button {
+  font-family: inherit;
+  background-color: #1976D2;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.container button:hover {
+  background-color: #125ea6;
+}
+.container .info {
+  color: var(--color2);
+  font-size: 14px;
+}
+.container .errorlist{
+  color: #f00;
+}
+.container .p_error {
+  text-align: center;
+  font-size: 18px;
+}
+.container_img {
+  display: flex;
+  width: 100%;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.container_img div  {
+  position: relative;
+  width: calc(50% - 20px);
+}
+.container_img img{
+  border-radius: 12px;
+  width: 100%;
+}
+.container_img div a{
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 30px;
+  height: 30px;
+  background-color: #d32f2f;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}

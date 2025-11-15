@@ -1,0 +1,6 @@
+<form method="get" action="{% url "blog:scerch-post" %}">
+    <div class="search-container">
+        <input type="text" placeholder="جستجو کنید..." name="query" value="{% if query %}{{ query }}{% endif %}">
+        <button type="submit">جستجو</button>
+    </div>
+</form>

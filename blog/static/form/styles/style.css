@@ -1,0 +1,22 @@
+.back-button {
+    display: block;
+    margin: 0 auto;
+    width: 100px;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    box-sizing: content-box;
+    font-size: 18px;
+    color: white;
+    background-color: #1976D2;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: white;
+    color: #1976D2;
+    border-color: #1976D2;
+    box-shadow: 0 0 6px rgba(25, 118, 210, 0.3);
+}

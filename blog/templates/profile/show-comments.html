@@ -1,0 +1,43 @@
+{% extends "profile/profile_base.html" %}
+{% block title %}نظرات{% endblock %}
+{% load static%}
+{% block subhead %}
+    <link rel="stylesheet" href="{% static "profile/styles/show-comment.css" %}">
+    <link rel="stylesheet" href="{% static "all/styles/paginator.css" %}">
+{% endblock %}
+
+{% block sub_content %}
+    <div class="container">
+    <h1>نظرات کاربران برای مقالات شما</h1>
+
+    <!-- کارت مقاله ۱ -->
+    {% for post in posts %}
+    <div class="article-card">
+        <div class="container__article-image">
+            <img src="{{ post.images.first.image.url }}" alt="{{ post.images.first.title }}" class="article-image" />
+        </div>
+
+        <div class="article-content">
+            <a href="{{ post.get_absolute_url }}"><div class="article-title">{{ post.title }}</div></a>
+
+            {% for comment in post.comment_post.all %}
+            <div class="comment">
+                <div class="comment-author">کاربر: {{ comment.first_name }} {{ comment.last_name }}</div>
+                <div class="comment-body">{{ comment.message }}</div>
+            </div>
+            {% empty %}
+                <div class="comment">
+                <div class="no-comments-box">
+                      هنوز هیچ نظری برای این مقاله ثبت نشده است.
+                </div>
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+    {% endfor %}
+    {% include "all/paginator.html" with page=posts  %}
+
+</div>
+
+{% endblock %}

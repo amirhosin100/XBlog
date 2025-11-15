@@ -1,0 +1,219 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% load jformat %}
+{% load tags %}
+{% load mark %}
+{% load description %}
+
+{% block title %}{{ post.title }}{% endblock %}
+{% block head %}
+    <script src="{% static "detail/scripts/script.js" %}"></script>
+    <link rel="stylesheet" href="{% static "detail/styles/style.css" %}">
+{% endblock %}
+{% block content %}
+<div class="px-40 flex flex-1 justify-center py-5">
+  <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+    <!-- START TITLE  -->
+    <div class="flex flex-wrap justify-between gap-3 p-4">
+      <div class="flex min-w-72 flex-col gap-3">
+        <p class="text-[#121416] tracking-light text-[32px] font-bold leading-tight">{{ post.title }}</p>
+      </div>
+    </div>
+    <!-- END TITLE -->
+    <!-- START AUTHOR -->
+    <div class="flex items-center gap-4 bg-white px-4 min-h-[72px] py-2">
+      <img
+        class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-fit"
+        src="{% if post.author.account.photo.url %}{{ post.author.account.photo.url }}{% else %}{% static "detail/images/user.png" %}{% endif %}"
+      ></img>
+      <div class="flex flex-col justify-center">
+        <p class="text-[#121416] text-base font-medium leading-normal line-clamp-1">{{ post.author.first_name }} {{ post.author.last_name }}</p>
+        <p class="text-[#6a7581] text-sm font-normal leading-normal line-clamp-2">{{ post.publish|jformat:"%Y/%m/%d"|fa  }}</p>
+      </div>
+    </div>
+    <!-- END AUTHOR -->
+    <!-- START IMAGE -->
+    <div class="@container">
+      <div class="@[480px]:px-4 @[480px]:py-3">
+        <img
+          class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden bg-white @[480px]:rounded-xl min-h-[500px]"
+          src="{% if post.images.first.image.url %}{{ post.images.first.image.url }} {% else %}{% static "detail/images/ai.jpg" %}{% endif %}"
+        ></img>
+      </div>
+    </div>
+    <!-- END IMAGE -->
+
+    <!-- START DESCRIPTION -->
+    <div class="text-[#121416] text-base font-normal leading-normal pb-3 pt-1 px-4">
+        {% for item in post.description|filter_image:post.images.all %}
+            {% if item|is_image %}
+                <div class="@container">
+                  <div class="@[480px]:px-4 @[480px]:py-3">
+                    <img
+                      class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden bg-white @[480px]:rounded-xl min-h-[500px]"
+                      src="{{ item }} "
+                    ></img>
+                  </div>
+                </div>
+            {% else %}
+                {{ item|markdown }}
+            {% endif %}
+
+        {% endfor %}
+        <div class="w-full" style="height: 20px;"></div>
+    </div>
+    <!-- END DESCRIPTION -->
+
+  <!--  START NUMBERS -->
+    <div class="flex flex-wrap gap-4 px-4 py-2 py-2 justify-between">
+      <div class="flex items-center justify-center gap-2 px-3 py-2">
+        <div class="text-[#6a7581]" data-icon="Heart" data-size="24px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M178,32c-20.65,0-38.73,8.88-50,23.89C116.73,40.88,98.65,32,78,32A62.07,62.07,0,0,0,16,94c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,220.66,240,164,240,94A62.07,62.07,0,0,0,178,32ZM128,206.8C109.74,196.16,32,147.69,32,94A46.06,46.06,0,0,1,78,48c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,147.61,146.24,196.15,128,206.8Z"
+            ></path>
+          </svg>
+        </div>
+        <p class="text-[#6a7581] text-[13px] font-bold leading-normal tracking-[0.015em]">125</p>
+      </div>
+      <div class="flex items-center justify-center gap-2 px-3 py-2">
+        <div class="text-[#6a7581]" data-icon="ChatCircle" data-size="24px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"
+            ></path>
+          </svg>
+        </div>
+        {% count_comment post  as count%}
+        <p class="text-[#6a7581] text-[13px] font-bold leading-normal tracking-[0.015em]">{{ count|fa }}</p>
+      </div>
+      <div class="flex items-center justify-center gap-2 px-3 py-2">
+        <div class="text-[#6a7581]" data-icon="ArrowsClockwise" data-size="24px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M197.67,186.37a8,8,0,0,1,0,11.29C196.58,198.73,170.82,224,128,224c-37.39,0-64.53-22.4-80-39.85V208a8,8,0,0,1-16,0V160a8,8,0,0,1,8-8H88a8,8,0,0,1,0,16H55.44C67.76,183.35,93,208,128,208c36,0,58.14-21.46,58.36-21.68A8,8,0,0,1,197.67,186.37ZM216,40a8,8,0,0,0-8,8V71.85C192.53,54.4,165.39,32,128,32,85.18,32,59.42,57.27,58.34,58.34a8,8,0,0,0,11.3,11.34C69.86,69.46,92,48,128,48c35,0,60.24,24.65,72.56,40H168a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V48A8,8,0,0,0,216,40Z"
+            ></path>
+          </svg>
+        </div>
+        <p class="text-[#6a7581] text-[13px] font-bold leading-normal tracking-[0.015em]">15</p>
+      </div>
+      <div class="flex items-center justify-center gap-2 px-3 py-2">
+        <div class="text-[#6a7581]" data-icon="Export" data-size="24px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"
+            ></path>
+          </svg>
+        </div>
+        <p class="text-[#6a7581] text-[13px] font-bold leading-normal tracking-[0.015em]">8</p>
+      </div>
+    </div>
+  <!--  END NUMBERS -->
+
+    <h3 class="text-[#121416] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">نظرات</h3>
+    <!--  START FORM -->
+  <form  method="post" action="{% url "blog:comment"  post.id %}">
+      {% csrf_token %}
+      <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+      <label class="flex flex-col min-w-40 flex-1">
+        <input
+          placeholder="نام"
+          class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#d8f3ff] focus:border-none h-14 placeholder:text-[#6a7581] p-4 text-base font-normal leading-normal"
+          value=""
+          name="first_name"
+        />
+      </label>
+      <label class="flex flex-col min-w-40 flex-1">
+        <input
+          placeholder="نام خانوادگی"
+          class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#d8f3ff] focus:border-none h-14 placeholder:text-[#6a7581] p-4 text-base font-normal leading-normal"
+          value=""
+          name="last_name"
+        />
+      </label>
+    </div>
+    <div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+      <label class="flex flex-col min-w-40 flex-1">
+        <input
+          placeholder="ایمیل"
+          class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#d8f3ff] focus:border-none h-14 placeholder:text-[#6a7581] p-4 text-base font-normal leading-normal"
+          value=""
+          style="direction: ltr; text-align: right;"
+          name="email"
+        />
+      </label>
+    </div>
+    <div class="flex items-center px-4 py-3 gap-3 @container">
+      <div
+        class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0"
+        style='background-image: url("../../static/detail/images/user.png");'
+      ></div>
+      <label class="flex flex-col min-w-40 h-24 flex-1" >
+        <div class="flex w-full flex-1 items-stretch rounded-xl h-full" >
+          <textarea
+            placeholder="نظر خود را بنویسید..."
+            class="form-input w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-[#121416] focus:outline-0 focus:ring-0 border-none bg-[#d8f3ff] focus:border-none h-full placeholder:text-[#6a7581] px-4  border-r-0 pr-2 text-base font-normal leading-normal"
+            value=""
+            style="overflow-y: auto;"
+            name="message"
+
+          ></textarea>
+          <div class="flex border-none bg-[#d8f3ff] items-center justify-center rounded-l-xl  !pl-2">
+            <div class="flex items-center gap-4 justify-end">
+              <button type="submit"
+                class="submit min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-4  text-sm font-medium leading-normal hidden @[480px]:block"
+              >
+                <span class="truncate">ارسال</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </label>
+    </div>
+    </form>
+    <!-- END FORM -->
+
+
+    {% for comment in comments %}
+
+
+    <div class="flex w-full flex-row items-start justify-start gap-3 p-4">
+      <div
+        class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0"
+        style='background-image: url("../../static/detail/images/user.png");'
+      ></div>
+      <div class="flex h-full flex-1 flex-col items-start justify-start">
+        <div class="flex w-full flex-row items-start justify-start gap-x-3">
+          <p class="text-[#121416] text-sm font-bold leading-normal tracking-[0.015em]">{{ comment.first_name }} {{ comment.last_name }}</p>
+          <p class="text-[#6a7581] text-sm font-normal leading-normal">{{ comment.update|jformat:"%Y/%m/%d"|fa }}</p>
+        </div>
+        <p class="text-[#121416] text-sm font-normal leading-normal ">{{ comment.message|linebreaks }}</p>
+      </div>
+    </div>
+    {% empty %}
+        هنوز هیچ نظری ثبت نشده است.
+  {% endfor %}
+
+
+    <h3 class="text-[#121416] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">مقالات دیگر...</h3>
+    <div class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+      <div class="flex items-stretch p-4 gap-3">
+            {% lasted_post 3 post.id as lasted_post%}
+          {% for post_end in lasted_post  %}
+        <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-72">
+          <img
+            class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col bg-cover "
+            src="{% if post_end.images.first.image.url %}{{ post_end.images.first.image.url }} {% else %}{% static "detail/images/ai.jpg" %}{% endif %}"
+          ></img>
+          <a href="{{ post_end.get_absolute_url }}">
+            <p class="text-[#121416] text-lg font-medium leading-normal text-title" style="color: var(--color3);">{{ post_end.title|truncatewords:5 }}</p>
+            <p class="text-[#6a7581] text-sm font-normal leading-normal text-message">{{ post_end.description|nomark|truncatewords:16 }}</p>
+          </a>
+        </div>
+          {% endfor %}
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

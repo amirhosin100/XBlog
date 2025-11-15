@@ -1,0 +1,73 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% load tags %}
+{% block title %}صفحه اصلی{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static "main_page/styles/style.css" %}">
+{% endblock %}
+
+{% block content %}
+    <main>
+        <div class="content__main">
+            <div class="content__main__right">
+                <h1 class="header__main">
+                    به وبسایت XBlog خوش آمدید
+                </h1>
+                <p class="description__main">
+                    در این وبسایت شما می توانید مقالات خود را به اشتراک بگذارید تا دیگران مشاهده کنند
+                </p>
+            </div>
+            <div class="content__main__left">
+                <img src="{% static "main_page/images/blog.svg" %}" alt="عکس" class="image__main">
+            </div>
+        </div>
+
+    </main>
+
+    {% user_best 3 as bests %}
+    {% static "main_page/images/line1.svg" as image %}
+    {% make_line image 40%}
+    <h2>کاربران فعال</h2>
+
+  <div class="users-row">
+      {% for user in bests %}
+    <div class="user-card">
+      <img src="{% if user.account.photo %}{{ user.account.photo.url }}{% else %}{% static "main_page/images/user.svg" %}{% endif %}" alt={{ user.lastname }}>
+      <a href="{% url "blog:profile_persone" user.id %}"><div class="username">{{ user.first_name }} {{ user.last_name }}</div></a>
+      <div class="bio">{% if user.account.bio %}{{ user.account.bio }}{% endif %}</div>
+      <div class="articles">{{ user|count_post|fa }} مقاله</div>
+    </div>
+      {% endfor %}
+  </div>
+{% static "main_page/images/line2.svg" as image %}
+    {% make_line image 30 %}
+    <div class="container_category">
+        <div class="title_category">
+            <h3>دسته بندی ها</h3>
+        </div>
+        <div class="content_category">
+            <a href="{% url "blog:post_list" %}?category=تکنولوژی">
+                <div class="category">
+                    <span>تکنولوژی</span>
+                </div>
+            </a>
+            <a href="{% url "blog:post_list" %}?category=برنامه-نویسی">
+                <div class="category">
+                    <span>برنامه نویسی</span>
+                </div>
+            </a>
+            <a href="{% url "blog:post_list" %}?category=هوش-مصنوعی">
+                <div class="category">
+                    <span>هوش مصنوعی</span>
+                </div>
+            </a>
+            <a href="{% url "blog:post_list" %}?category=بازی">
+                <div class="category">
+                    <span>بازی</span>
+                </div>
+            </a>
+
+
+        </div>
+    </div>
+{% endblock %}

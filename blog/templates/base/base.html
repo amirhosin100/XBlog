@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XBlog | {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static "all/styles/style.css"%}">
+    <link rel="shortcut icon" href="{% static "all/images/favicon.png" %}" type="image/png">
+    {% block head %}{% endblock %}
+
+</head>
+<body>
+    {% include "all/header.html" %}
+    {% include "all/navigation.html" %}
+    {% block content %}{% endblock %}
+    {% include "all/footer.html" %}
+
+</body>
+{% block scripts %}
+{% endblock %}
+</html>

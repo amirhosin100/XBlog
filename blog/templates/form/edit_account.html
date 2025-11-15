@@ -1,0 +1,75 @@
+{% extends "profile/profile_base.html" %}
+{% load static %}
+{% block title %}ویرایش حساب{% endblock %}
+{% block subhead %}
+    <link rel="stylesheet" href="{% static "form/styles/edit_account_style.css" %}">
+{% endblock %}
+{% block sub_content %}
+
+<div class="form-container">
+    <form id="editProfileForm" method="post" enctype="multipart/form-data">
+        <h2>ویرایش اطلاعات شخصی</h2>
+        {% csrf_token %}
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="firstName">نام</label>
+                <input type="text" id="firstName" placeholder="نام" name="first_name" value="{% if user_form.first_name.value %}{{ user_form.first_name.value }}{% endif %}">
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">نام خانوادگی</label>
+                <input type="text" id="lastName" placeholder="نام خانوادگی" name="last_name" value="{% if user_form.last_name.value %}{{ user_form.last_name.value }}{% endif %}">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="email">ایمیل</label>
+                <input type="email" id="email" placeholder="ایمیل" name="email" value="{% if user_form.email.value %}{{ user_form.email.value }}{% endif %}">
+            </div>
+
+            <div class="form-group">
+                <label for="birthdate">تاریخ تولد</label>
+                <input type="text" id="birthdate" name="birthday"  value="{% if account_form.birthday.value %}{{ account_form.birthday.value }}{% endif %}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="job">شغل</label>
+            <input type="text" id="job" placeholder="مثلاً طراح، مهندس، دانشجو..." name="job" value="{% if account_form.job.value %}{{ account_form.job.value }}{% endif %}">
+        </div>
+
+        <div class="form-group">
+            <label for="bio">بیوگرافی</label>
+            <textarea id="bio" rows="4" placeholder="درباره خودت بنویس..." name="bio" >{% if account_form.bio.value %}{{ account_form.bio.value }}{% endif %}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="profilePic">تصویر پروفایل</label>
+            <input type="file" id="profilePic" accept="image/*" name="photo" >
+            <img id="picPreview" class="profile-pic-preview" alt="پیش‌نمایش تصویر" src="{% if account_form.photo.value %}{{ account_form.photo.value.url }}{% endif %}">
+        </div>
+
+        <button type="submit">ویرایش اطلاعات</button>
+    </form>
+</div>
+
+<script>
+    const profilePicInput = document.getElementById('profilePic');
+    const picPreview = document.getElementById('picPreview');
+
+    profilePicInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          picPreview.src = e.target.result;
+          picPreview.style.display = 'block';
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+
+{% endblock %}

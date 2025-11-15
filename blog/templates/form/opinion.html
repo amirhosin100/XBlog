@@ -1,0 +1,15 @@
+{% extends "base/base.html" %}
+{% block title %}نظر سنجی{% endblock %}
+{% block content %}
+<div>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="first_name" placeholder="نام">
+
+        <input type="text" name="last_name" placeholder="نام خانوادگی">
+        <input type="text" name="age" placeholder="سن">
+        <textarea name="message" placeholder="نظر شما"></textarea>
+        <input type="submit" value="ثبت">
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "profile/profile_base.html" %}
+{% load static %}
+{% load tags %}
+{% load jformat %}
+{% block subhead %}
+    <link rel="stylesheet" href="{% static "profile/styles/main.css" %}">
+{% endblock %}
+
+{% block sub_content %}
+    <div class="profile-card">
+    <img class="profile-image" src="{% if user.account.photo %}{{ user.account.photo.url }}{% endif %}" alt="{{ user.first_name }}" >
+    <div class="profile-name">{{ user.first_name }} {{ user.last_name }}</div>
+    <ul class="info-list">
+      <li>نام: {{ user.first_name }}</li>
+      <li>نام خانوادگی: {{ user.last_name }}</li>
+      <li>تاریخ تولد: {% if user.account.birthday %}{{ user.account.birthday|jformat:"%Y/%m/%d"|fa }}{% else %}مشخص نشده{% endif %}</li>
+      <li>شغل: {% if user.account.job %}{{ user.account.job }}{% else %}مشخص نشده{% endif %}</li>
+    </ul>
+    <div class="profile-bio">{% if user.account.bio %}{{ user.account.bio }}{% else %}مشخص نشده{% endif %}</div>
+  </div>
+{% endblock %}

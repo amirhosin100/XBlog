@@ -1,0 +1,46 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% load jformat %}
+{% load tags %}
+{% load mark %}
+{% block title %}{{ user.first_name }} {{ user.last_name }}{% endblock %}
+{% block head %}
+    <link rel="stylesheet" href="{%  static "style/public.css" %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-container">
+    <!-- بخش راست: اطلاعات کاربر -->
+    <div class="profile-right">
+        <img src="{% if user.account.photo %}{{ user.account.photo.url }}{% else %}{% static "main_page/images/user.svg" %}{% endif %}" alt="تصویر پروفایل" />
+        <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+        <span>شغل: {% if user.account.job %}{{ user.account.job }}{% endif %}</span>
+        <div class="bio-box">{% if user.account.bio %}{{ user.account.bio }}{% endif %}</div>
+    </div>
+
+    <!-- بخش چپ: مقالات -->
+    <div class="profile-left">
+        <h3>مقالات منتشر شده</h3>
+
+        <div class="spacer"></div>
+
+        <div class="articles-row">
+            {% for post in posts %}
+            <div class="article">
+                <div class="image-wrapper">
+                    <img src="{{ post.images.first.image.url }}" alt="{{ post.images.first.title }}" />
+                </div>
+                <a href="{{ post.get_absolute_url }}"><h4>{{ post.title }}</h4></a>
+                <time>{{ post.publish|jformat:"%Y/%m/%d"|fa }}</time>
+                <p>{{ post.description|truncatewords:20|nomark }}</p>
+            </div>
+            {% endfor %}
+
+
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
